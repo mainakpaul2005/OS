@@ -1,0 +1,8 @@
+2026-10-30 08:00:01 INFO System started successfully
+2026-10-30 08:01:12 WARNING Disk usage reached 78 percent
+2026-10-30 08:02:45 ERROR Unable to connect to database
+2026-10-30 08:03:01 INFO Retrying database connection
+2026-10-30 08:03:03 ERROR Database connection exception
+2026-10-30 08:04:11 CRITICAL Kernel panic recovery warning in test environment
+2026-10-30 08:05:00 INFO Scheduled task completed
+2026-10-30 08:06:20 WARN Memory usage is high

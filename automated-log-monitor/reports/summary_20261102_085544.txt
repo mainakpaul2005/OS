@@ -1,0 +1,44 @@
+AUTOMATED LOG MONITORING AND ERROR DETECTION SYSTEM
+===================================================
+Generated at : 2026-11-02 08:55:44
+Mode         : once
+Log files    : 2
+  - /home/mainak/OS/automated-log-monitor/logs/system.log
+  - /home/mainak/OS/automated-log-monitor/logs/auth.log
+
+SUMMARY
+-------
+Total log lines analyzed : 13
+Errors / exceptions      : 2
+Warnings                 : 3
+Critical events          : 1
+Failed-login indicators  : 3
+Important event matches  : 8
+
+MOST FREQUENT ERROR/WARNING TERMS
+---------------------------------
+      2 warning
+      2 error
+      1 warn
+      1 kernel panic
+      1 exception
+      1 critical
+
+FAILED-LOGIN INDICATORS
+-----------------------
+/home/mainak/OS/automated-log-monitor/logs/auth.log:Oct 30 09:10:11 workstation sshd[2011]: Failed password for invalid user admin from 192.0.2.10 port 51221 ssh2
+/home/mainak/OS/automated-log-monitor/logs/auth.log:Oct 30 09:10:16 workstation sshd[2011]: Failed password for invalid user admin from 192.0.2.10 port 51221 ssh2
+/home/mainak/OS/automated-log-monitor/logs/auth.log:Oct 30 09:13:33 workstation sshd[2033]: authentication failure; user=root
+
+IMPORTANT EVENTS
+----------------
+/home/mainak/OS/automated-log-monitor/logs/system.log:2026-10-30 08:01:12 WARNING Disk usage reached 78 percent
+/home/mainak/OS/automated-log-monitor/logs/system.log:2026-10-30 08:02:45 ERROR Unable to connect to database
+/home/mainak/OS/automated-log-monitor/logs/system.log:2026-10-30 08:03:03 ERROR Database connection exception
+/home/mainak/OS/automated-log-monitor/logs/system.log:2026-10-30 08:04:11 CRITICAL Kernel panic recovery warning in test environment
+/home/mainak/OS/automated-log-monitor/logs/system.log:2026-10-30 08:06:20 WARN Memory usage is high
+/home/mainak/OS/automated-log-monitor/logs/auth.log:Oct 30 09:10:11 workstation sshd[2011]: Failed password for invalid user admin from 192.0.2.10 port 51221 ssh2
+/home/mainak/OS/automated-log-monitor/logs/auth.log:Oct 30 09:10:16 workstation sshd[2011]: Failed password for invalid user admin from 192.0.2.10 port 51221 ssh2
+/home/mainak/OS/automated-log-monitor/logs/auth.log:Oct 30 09:13:33 workstation sshd[2033]: authentication failure; user=root
+
+End of report.
