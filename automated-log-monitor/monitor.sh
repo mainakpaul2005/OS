@@ -169,9 +169,17 @@ scan_logs() {
   } > "$report"
 
   # The archive adds a timestamp before each line, so compare only the event text.
+  if [[ ! -s "$EVENTS_FILE" ]]; then
+    {
+      echo "IMPORTANT LOG EVENTS"
+      echo "Generated: $(date '+%Y-%m-%d %H:%M:%S')"
+      echo
+    } > "$EVENTS_FILE"
+  fi
+
   while IFS= read -r event; do
     if ! grep -Fq "] $event" "$EVENTS_FILE"; then
-      printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$event" >> "$EVENTS_FILE"
+      printf '  [%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$event" >> "$EVENTS_FILE"
     fi
   done < "$MATCHES_FILE"
 

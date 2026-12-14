@@ -1,5 +1,101 @@
-Oct 30 09:10:11 workstation sshd[2011]: Failed password for invalid user admin from 192.0.2.10 port 51221 ssh2
-Oct 30 09:10:16 workstation sshd[2011]: Failed password for invalid user admin from 192.0.2.10 port 51221 ssh2
-Oct 30 09:11:04 workstation sshd[2020]: Accepted password for student from 192.0.2.15 port 51224 ssh2
-Oct 30 09:13:33 workstation sshd[2033]: authentication failure; user=root
-Oct 30 09:14:01 workstation sudo: student : TTY=pts/0 ; COMMAND=/usr/bin/less /var/log/auth.log
+2026-11-06T13:17:01.308444+00:00 BatMOBiLE CRON[1114]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-11-06T13:17:01.323653+00:00 BatMOBiLE CRON[1114]: pam_unix(cron:session): session closed for user root
+2026-11-06T18:17:01.702420+00:00 BatMOBiLE CRON[1235]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-11-06T18:17:01.709147+00:00 BatMOBiLE CRON[1235]: pam_unix(cron:session): session closed for user root
+2026-11-06T19:17:01.787093+00:00 BatMOBiLE CRON[1395]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-11-06T19:17:01.789459+00:00 BatMOBiLE CRON[1395]: pam_unix(cron:session): session closed for user root
+2026-11-06T20:17:01.622580+00:00 BatMOBiLE CRON[1578]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-11-06T20:17:01.626195+00:00 BatMOBiLE CRON[1578]: pam_unix(cron:session): session closed for user root
+2026-11-06T20:22:04.150738+00:00 BatMOBiLE systemd-logind[226]: The system will power off now!
+2026-11-06T20:22:04.210980+00:00 BatMOBiLE systemd-logind[226]: System is powering down.
+2026-11-06T20:22:04.218211+00:00 BatMOBiLE login: pam_unix(login:session): session closed for user mainak
+2026-11-11T08:10:19.574667+00:00 BatMOBiLE systemd-logind[225]: New seat seat0.
+2026-11-11T08:10:20.474320+00:00 BatMOBiLE login: pam_unix(login:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-11-11T08:10:20.480992+00:00 BatMOBiLE systemd-logind[225]: New session 'c1' of user 'mainak' with class 'user' and type 'tty'.
+2026-11-11T08:10:20.561474+00:00 BatMOBiLE (systemd): pam_unix(systemd-user:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-11-11T08:10:20.562590+00:00 BatMOBiLE systemd-logind[225]: New session 'c2' of user 'mainak' with class 'manager' and type 'unspecified'.
+2026-11-11T08:10:24.269856+00:00 BatMOBiLE sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-11-11T08:10:24.269968+00:00 BatMOBiLE sudo: mainak : TTY=/dev/pts/0 ; PWD=/home/mainak ; USER=root ; COMMAND=/usr/bin/tee /etc/resolv.conf
+2026-11-11T08:10:24.288672+00:00 BatMOBiLE sudo: pam_unix(sudo:session): session closed for user root
+2026-11-11T08:11:27.875662+00:00 BatMOBiLE systemd-logind[225]: The system will power off now!
+2026-11-11T08:11:27.908328+00:00 BatMOBiLE systemd-logind[225]: System is powering down.
+2026-11-11T08:11:27.919482+00:00 BatMOBiLE login: pam_unix(login:session): session closed for user mainak
+2026-12-10T17:08:13.119596+00:00 BatMOBiLE systemd-logind[231]: New seat seat0.
+2026-12-10T17:08:14.981822+00:00 BatMOBiLE login: pam_unix(login:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-10T17:08:14.988616+00:00 BatMOBiLE systemd-logind[231]: New session 'c1' of user 'mainak' with class 'user' and type 'tty'.
+2026-12-10T17:08:15.079325+00:00 BatMOBiLE (systemd): pam_unix(systemd-user:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-10T17:08:15.080802+00:00 BatMOBiLE systemd-logind[231]: New session 'c2' of user 'mainak' with class 'manager' and type 'unspecified'.
+2026-12-10T17:08:44.173618+00:00 BatMOBiLE systemd-logind[231]: The system will power off now!
+2026-12-10T17:08:44.212587+00:00 BatMOBiLE systemd-logind[231]: System is powering down.
+2026-12-10T17:08:44.228847+00:00 BatMOBiLE login: pam_unix(login:session): session closed for user mainak
+2026-12-10T17:08:56.592483+00:00 BatMOBiLE systemd-logind[224]: New seat seat0.
+2026-12-10T17:08:57.809744+00:00 BatMOBiLE login: pam_unix(login:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-10T17:08:57.884431+00:00 BatMOBiLE systemd-logind[224]: New session 'c1' of user 'mainak' with class 'user' and type 'tty'.
+2026-12-10T17:08:57.956022+00:00 BatMOBiLE (systemd): pam_unix(systemd-user:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-10T17:08:57.958766+00:00 BatMOBiLE systemd-logind[224]: New session 'c2' of user 'mainak' with class 'manager' and type 'unspecified'.
+2026-12-10T17:09:14.457300+00:00 BatMOBiLE systemd-logind[224]: The system will power off now!
+2026-12-10T17:09:14.515810+00:00 BatMOBiLE systemd-logind[224]: System is powering down.
+2026-12-10T17:09:14.534932+00:00 BatMOBiLE login: pam_unix(login:session): session closed for user mainak
+2026-12-10T17:09:44.333136+00:00 BatMOBiLE systemd-logind[223]: New seat seat0.
+2026-12-10T17:09:45.490730+00:00 BatMOBiLE login: pam_unix(login:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-10T17:09:45.497624+00:00 BatMOBiLE systemd-logind[223]: New session 'c1' of user 'mainak' with class 'user' and type 'tty'.
+2026-12-10T17:09:45.584815+00:00 BatMOBiLE (systemd): pam_unix(systemd-user:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-10T17:09:45.585833+00:00 BatMOBiLE systemd-logind[223]: New session 'c2' of user 'mainak' with class 'manager' and type 'unspecified'.
+2026-12-10T17:10:01.361049+00:00 BatMOBiLE systemd-logind[223]: The system will power off now!
+2026-12-10T17:10:01.415581+00:00 BatMOBiLE systemd-logind[223]: System is powering down.
+2026-12-10T17:10:01.430752+00:00 BatMOBiLE login: pam_unix(login:session): session closed for user mainak
+2026-12-11T15:35:59.087827+00:00 BatMOBiLE systemd-logind[226]: New seat seat0.
+2026-12-11T15:36:00.181778+00:00 BatMOBiLE login: pam_unix(login:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-11T15:36:00.230003+00:00 BatMOBiLE systemd-logind[226]: New session 'c1' of user 'mainak' with class 'user' and type 'tty'.
+2026-12-11T15:36:00.241539+00:00 BatMOBiLE (systemd): pam_unix(systemd-user:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-11T15:36:00.242354+00:00 BatMOBiLE systemd-logind[226]: New session 'c2' of user 'mainak' with class 'manager' and type 'unspecified'.
+2026-12-11T15:36:15.669121+00:00 BatMOBiLE systemd-logind[226]: The system will power off now!
+2026-12-11T15:36:15.699979+00:00 BatMOBiLE systemd-logind[226]: System is powering down.
+2026-12-11T15:36:15.713769+00:00 BatMOBiLE login: pam_unix(login:session): session closed for user mainak
+2026-12-11T15:37:03.983713+00:00 BatMOBiLE systemd-logind[222]: New seat seat0.
+2026-12-11T15:37:05.098640+00:00 BatMOBiLE login: pam_unix(login:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-11T15:37:05.103909+00:00 BatMOBiLE systemd-logind[222]: New session 'c1' of user 'mainak' with class 'user' and type 'tty'.
+2026-12-11T15:37:05.193306+00:00 BatMOBiLE (systemd): pam_unix(systemd-user:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-11T15:37:05.194063+00:00 BatMOBiLE systemd-logind[222]: New session 'c2' of user 'mainak' with class 'manager' and type 'unspecified'.
+2026-12-11T15:37:12.104437+00:00 BatMOBiLE sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-11T15:37:12.104520+00:00 BatMOBiLE sudo: mainak : TTY=/dev/pts/0 ; PWD=/home/mainak ; USER=root ; COMMAND=/usr/bin/tee /etc/resolv.conf
+2026-12-11T15:37:12.108039+00:00 BatMOBiLE sudo: pam_unix(sudo:session): session closed for user root
+2026-12-11T15:37:54.884935+00:00 BatMOBiLE sudo: pam_unix(sudo:auth): conversation failed
+2026-12-11T15:37:54.885068+00:00 BatMOBiLE sudo: pam_unix(sudo:auth): auth could not identify password for [mainak]
+2026-12-11T15:42:05.380324+00:00 BatMOBiLE sudo: pam_unix(sudo:auth): conversation failed
+2026-12-11T15:42:05.386631+00:00 BatMOBiLE sudo: pam_unix(sudo:auth): auth could not identify password for [mainak]
+2026-12-11T15:53:48.192840+00:00 BatMOBiLE systemd-logind[222]: The system will power off now!
+2026-12-11T15:53:48.234054+00:00 BatMOBiLE systemd-logind[222]: System is powering down.
+2026-12-11T15:53:48.242240+00:00 BatMOBiLE login: pam_unix(login:session): session closed for user mainak
+2026-12-13T06:24:22.011916+00:00 BatMOBiLE systemd-logind[242]: New seat seat0.
+2026-12-13T06:24:24.237653+00:00 BatMOBiLE login: pam_unix(login:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-13T06:24:24.261237+00:00 BatMOBiLE systemd-logind[242]: New session 'c1' of user 'mainak' with class 'user' and type 'tty'.
+2026-12-13T06:24:24.471995+00:00 BatMOBiLE (systemd): pam_unix(systemd-user:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-13T06:24:24.476385+00:00 BatMOBiLE systemd-logind[242]: New session 'c2' of user 'mainak' with class 'manager' and type 'unspecified'.
+2026-12-13T06:24:26.547611+00:00 BatMOBiLE sudo: pam_unix(sudo:auth): conversation failed
+2026-12-13T06:24:26.547773+00:00 BatMOBiLE sudo: pam_unix(sudo:auth): auth could not identify password for [mainak]
+2026-12-13T06:25:01.887965+00:00 BatMOBiLE CRON[925]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-13T06:25:01.902634+00:00 BatMOBiLE CRON[925]: pam_unix(cron:session): session closed for user root
+2026-12-13T06:26:14.055868+00:00 BatMOBiLE systemd-logind[242]: The system will power off now!
+2026-12-13T06:26:14.093886+00:00 BatMOBiLE systemd-logind[242]: System is powering down.
+2026-12-13T06:26:14.105421+00:00 BatMOBiLE login: pam_unix(login:session): session closed for user mainak
+2026-12-14T09:51:38.117792+00:00 BatMOBiLE systemd-logind[247]: New seat seat0.
+2026-12-14T09:51:40.381121+00:00 BatMOBiLE login: pam_unix(login:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-14T09:51:40.390185+00:00 BatMOBiLE systemd-logind[247]: New session 'c1' of user 'mainak' with class 'user' and type 'tty'.
+2026-12-14T09:51:40.565147+00:00 BatMOBiLE (systemd): pam_unix(systemd-user:session): session opened for user mainak(uid=1000) by mainak(uid=0)
+2026-12-14T09:51:40.568154+00:00 BatMOBiLE systemd-logind[247]: New session 'c2' of user 'mainak' with class 'manager' and type 'unspecified'.
+2026-12-14T09:51:44.907330+00:00 BatMOBiLE sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-14T09:51:44.907711+00:00 BatMOBiLE sudo: mainak : TTY=/dev/pts/0 ; PWD=/home/mainak ; USER=root ; COMMAND=/usr/bin/tee /etc/resolv.conf
+2026-12-14T09:51:44.920506+00:00 BatMOBiLE sudo: pam_unix(sudo:session): session closed for user root
+2026-12-14T09:52:31.834236+00:00 BatMOBiLE sudo: pam_unix(sudo:auth): conversation failed
+2026-12-14T09:52:31.834590+00:00 BatMOBiLE sudo: pam_unix(sudo:auth): auth could not identify password for [mainak]
+2026-12-14T09:56:41.154963+00:00 BatMOBiLE sudo: pam_unix(sudo:auth): conversation failed
+2026-12-14T09:56:41.179013+00:00 BatMOBiLE sudo: pam_unix(sudo:auth): auth could not identify password for [mainak]
+2026-12-14T10:17:01.974384+00:00 BatMOBiLE CRON[4436]: pam_unix(cron:session): session opened for user root(uid=0) by root(uid=0)
+2026-12-14T10:17:01.985426+00:00 BatMOBiLE CRON[4436]: pam_unix(cron:session): session closed for user root
+2026-12-14T10:25:41.242842+00:00 BatMOBiLE sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-14T10:25:41.246734+00:00 BatMOBiLE sudo: mainak : TTY=/dev/pts/5 ; PWD=/home/mainak/OS/automated-log-monitor ; USER=root ; COMMAND=/usr/bin/tee /etc/resolv.conf
+2026-12-14T10:25:41.248828+00:00 BatMOBiLE sudo: pam_unix(sudo:session): session closed for user root
+2026-12-14T13:27:49.705486+00:00 BatMOBiLE sudo: pam_unix(sudo:session): session opened for user root(uid=0) by (uid=1000)
+2026-12-14T13:27:49.708259+00:00 BatMOBiLE sudo: mainak : TTY=/dev/pts/6 ; PWD=/home/mainak/OS/automated-log-monitor ; USER=root ; COMMAND=/usr/bin/tee /etc/resolv.conf
+2026-12-14T13:27:49.709847+00:00 BatMOBiLE sudo: pam_unix(sudo:session): session closed for user root
