@@ -1,27 +1,46 @@
 #!/usr/bin/env bash
 # Automated Log Monitoring and Error Detection System
 
+# Report an error if the script uses a variable that was never set.
 set -u
 
+# Resolve paths from the script's location so it can run from any directory.
 APP_DIR="$(cd -- "$(dirname -- "${BASH_SOURCE[0]}")" && pwd)"
 LOG_DIR="$APP_DIR/logs"
 REPORT_DIR="$APP_DIR/reports"
 OUTPUT_DIR="$APP_DIR/output"
 EVENTS_FILE="$OUTPUT_DIR/important_events.log"
 
+# Default to one scan; --watch repeats it at the selected interval.
 MODE="once"
 INTERVAL=5
 LOG_FILES=()
 
 usage() {
-  echo "Usage: $0 [--once | --watch] [--interval SECONDS] [LOG_FILE ...]"
-  echo "Without log files, the files in ./logs are analyzed."
+  cat <<EOF
+Usage: ${0##*/} [--once | --watch] [--interval SECONDS] [LOG_FILE ...]
+
+Options:
+  --once              Scan the files once (default).
+  --watch             Repeat the scan until stopped with Ctrl+C.
+  --interval SECONDS  Set the delay between scans (default: 5).
+  --help, -h          Show this help.
+
+If no log files are given, files in ./logs are scanned.
+EOF
 }
 
+# Read options and collect any file paths supplied by the user.
 while (($# > 0)); do
   case "$1" in
-    --once) MODE="once"; shift ;;
-    --watch) MODE="watch"; shift ;;
+    --once)
+      MODE="once"
+      shift
+      ;;
+    --watch)
+      MODE="watch"
+      shift
+      ;;
     --interval)
       if [[ $# -lt 2 || ! "$2" =~ ^[1-9][0-9]*$ ]]; then
         echo "Error: --interval needs a positive number of seconds." >&2
@@ -30,7 +49,10 @@ while (($# > 0)); do
       INTERVAL="$2"
       shift 2
       ;;
-    --help|-h) usage; exit 0 ;;
+    --help|-h)
+      usage
+      exit 0
+      ;;
     --*)
       echo "Unknown option: $1" >&2
       usage >&2
@@ -43,9 +65,11 @@ while (($# > 0)); do
   esac
 done
 
+# Create output locations before writing reports or archived events.
 mkdir -p "$LOG_DIR" "$REPORT_DIR" "$OUTPUT_DIR"
 touch "$EVENTS_FILE"
 
+# Use the project's sample logs when no file paths were provided.
 if ((${#LOG_FILES[@]} == 0)); then
   for file in "$LOG_DIR"/*; do
     [[ -f "$file" ]] && LOG_FILES+=("$file")
@@ -57,6 +81,7 @@ if ((${#LOG_FILES[@]} == 0)); then
   exit 1
 fi
 
+# Keep readable files and report any paths that cannot be used.
 VALID_FILES=()
 for file in "${LOG_FILES[@]}"; do
   if [[ -f "$file" && -r "$file" ]]; then
@@ -72,16 +97,25 @@ if ((${#VALID_FILES[@]} == 0)); then
 fi
 LOG_FILES=("${VALID_FILES[@]}")
 
+# Patterns searched in each log line. The final pattern combines all event types.
 ERROR_PATTERN='(^|[^[:alpha:]])error([^[:alpha:]]|$)|exception|segmentation fault'
 WARNING_PATTERN='(^|[^[:alpha:]])warn(ing)?([^[:alpha:]]|$)'
 CRITICAL_PATTERN='critical|emergency|alert|kernel panic'
 LOGIN_PATTERN='failed password|authentication failure|login failed|failed login|invalid user|unable to authenticate'
 IMPORTANT_PATTERN="$ERROR_PATTERN|$WARNING_PATTERN|$CRITICAL_PATTERN|$LOGIN_PATTERN"
 
+# Reuse temporary files for each scan and remove them when the script exits.
 COMBINED_FILE="$(mktemp)"
 MATCHES_FILE="$(mktemp)"
 trap 'rm -f "$COMBINED_FILE" "$MATCHES_FILE"' EXIT
 
+# Count matching lines. grep returns 1 when there are no matches, so keep its
+# printed count (0) without treating that normal case as an error.
+count_matches() {
+  grep -Eic "$1" "$COMBINED_FILE" || true
+}
+
+# Analyze the selected files and write one timestamped report.
 scan_logs() {
   local report stamp total_lines error_count warning_count
   local critical_count failed_count event_count event
@@ -89,18 +123,18 @@ scan_logs() {
   stamp="$(date '+%Y%m%d_%H%M%S')"
   report="$REPORT_DIR/summary_$stamp.txt"
 
-  # Include the source filename on each line so events can be traced.
-  awk '{ print FILENAME ":" $0 }' "${LOG_FILES[@]}" > "$COMBINED_FILE"
-  sed -i 's/\r$//' "$COMBINED_FILE"
+  # Add the source filename and remove Windows-style line endings.
+  awk '{ sub(/\r$/, ""); print FILENAME ":" $0 }' "${LOG_FILES[@]}" > "$COMBINED_FILE"
 
-  total_lines="$(wc -l < "$COMBINED_FILE" | awk '{print $1}')"
-  error_count="$(grep -Eic "$ERROR_PATTERN" "$COMBINED_FILE" || true)"
-  warning_count="$(grep -Eic "$WARNING_PATTERN" "$COMBINED_FILE" || true)"
-  critical_count="$(grep -Eic "$CRITICAL_PATTERN" "$COMBINED_FILE" || true)"
-  failed_count="$(grep -Eic "$LOGIN_PATTERN" "$COMBINED_FILE" || true)"
+  total_lines="$(wc -l < "$COMBINED_FILE")"
+  error_count="$(count_matches "$ERROR_PATTERN")"
+  warning_count="$(count_matches "$WARNING_PATTERN")"
+  critical_count="$(count_matches "$CRITICAL_PATTERN")"
+  failed_count="$(count_matches "$LOGIN_PATTERN")"
 
+  # Save matching lines once so the report and archive use the same results.
   grep -Ei "$IMPORTANT_PATTERN" "$COMBINED_FILE" > "$MATCHES_FILE" || true
-  event_count="$(wc -l < "$MATCHES_FILE" | awk '{print $1}')"
+  event_count="$(wc -l < "$MATCHES_FILE")"
 
   {
     echo "AUTOMATED LOG MONITORING AND ERROR DETECTION SYSTEM"
@@ -117,6 +151,7 @@ scan_logs() {
     echo "Important event lines: $event_count"
     echo
     echo "MOST FREQUENT ERROR AND WARNING TERMS"
+    # Normalize case, count each term, then sort by count (largest first).
     grep -Eio 'error|exception|segmentation fault|warning|warn|critical|emergency|alert|kernel panic' "$COMBINED_FILE" |
       tr '[:upper:]' '[:lower:]' | sort | uniq -c | sort -nr
     echo
@@ -133,7 +168,7 @@ scan_logs() {
     fi
   } > "$report"
 
-  # The archive has a timestamp before each event; compare the event text after it.
+  # The archive adds a timestamp before each line, so compare only the event text.
   while IFS= read -r event; do
     if ! grep -Fq "] $event" "$EVENTS_FILE"; then
       printf '[%s] %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$event" >> "$EVENTS_FILE"
@@ -145,6 +180,7 @@ scan_logs() {
   echo "Counts: lines=$total_lines errors=$error_count warnings=$warning_count critical=$critical_count failed_logins=$failed_count"
 }
 
+# Run once, or repeat the same scan until interrupted.
 if [[ "$MODE" == "watch" ]]; then
   echo "Monitoring ${#LOG_FILES[@]} log file(s) every $INTERVAL seconds. Press Ctrl+C to stop."
   trap 'echo; echo "Monitoring stopped."; exit 0' INT TERM

@@ -9,7 +9,7 @@ and saves important events in a separate file.
 ## Requirements
 
 - Linux and Bash
-- Standard commands: `grep`, `awk`, `sed`, `sort`, `uniq`, `wc`, and `tr`
+- Standard commands: `grep`, `awk`, `sort`, `uniq`, `wc`, and `tr`
 
 ## Run
 
@@ -45,12 +45,12 @@ run the script with `sudo` and provide the log file paths.
 ## How it works
 
 1. Select the provided log files or use the files in `logs/`.
-2. Use `awk` to include each source filename with its log lines.
-3. Use `sed` to remove Windows-style carriage returns.
-4. Use `grep` to find and count important messages.
-5. Use `wc` to count lines and events.
-6. Use `sort` and `uniq` to rank common error and warning terms.
-7. Write a timestamped report and update the important-events file.
+2. Use `awk` to add each source filename and remove Windows-style carriage
+   returns.
+3. Use `grep` to find and count important messages.
+4. Use `wc` to count lines and events.
+5. Use `sort` and `uniq` to rank common error and warning terms.
+6. Write a timestamped report and update the important-events file.
 
 This is a simple educational example. Its text patterns may miss unfamiliar
 messages or match text that is not a real incident.
