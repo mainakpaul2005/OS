@@ -6,3 +6,8 @@ Generated: 2026-12-14 13:35:36
   [2026-12-14 13:35:36] logs/system.log:2026-10-30 08:03:03 ERROR Database connection exception
   [2026-12-14 13:35:36] logs/system.log:2026-10-30 08:04:11 CRITICAL Kernel panic recovery warning in test environment
   [2026-12-14 13:35:36] logs/system.log:2026-10-30 08:06:20 WARN Memory usage is high
+  [2026-12-15 08:28:47] /home/mainak/OS/automated-log-monitor/logs/system.log:2026-10-30 08:01:12 WARNING Disk usage reached 78 percent
+  [2026-12-15 08:28:47] /home/mainak/OS/automated-log-monitor/logs/system.log:2026-10-30 08:02:45 ERROR Unable to connect to database
+  [2026-12-15 08:28:47] /home/mainak/OS/automated-log-monitor/logs/system.log:2026-10-30 08:03:03 ERROR Database connection exception
+  [2026-12-15 08:28:47] /home/mainak/OS/automated-log-monitor/logs/system.log:2026-10-30 08:04:11 CRITICAL Kernel panic recovery warning in test environment
+  [2026-12-15 08:28:47] /home/mainak/OS/automated-log-monitor/logs/system.log:2026-10-30 08:06:20 WARN Memory usage is high

@@ -1,56 +1,99 @@
-# Automated Log Monitoring and Error Detection System
+# Automated Log Monitor
 
-## Introduction
+## Project summary
 
-This Bash project scans Linux log files for errors, warnings, critical messages,
-and failed-login attempts. It counts matching lines, creates a summary report,
-and saves important events in a separate file.
+This Bash project scans log files for error, warning, critical, and failed-login
+messages. It prints a readable summary to the terminal, saves a timestamped
+report, and keeps an archive of important events.
 
-## Requirements
+**Short explanation:** The monitor reads one or more logs, finds lines that may
+need attention, summarizes what it found, and records important events so they
+are easy to review later.
 
-- Linux and Bash
-- Standard commands: `grep`, `awk`, `sort`, `uniq`, `wc`, and `tr`
+## Friendly names for project terms
 
-## Run
+| Project term | Easy name | What it means |
+| --- | --- | --- |
+| Log file | Activity diary | A text record of what a system or application has done. |
+| Important event | Line to review | A log line that matches the monitor's rules; it is not automatically a confirmed problem. |
+| Summary report | Scan recap | A dated overview of the scan and its counts. |
+| Event archive | First-seen list | Important matching lines, saved with the time they were first recorded. |
+| Watch mode | Keep-checking mode | Repeats the scan at a chosen interval. |
+| Piped input | Passed-in logs | Log text sent directly from another command. |
 
-Analyze the sample logs in `logs/`:
+## Run it
+
+Scan the sample logs in `logs/`:
 
 ```bash
-chmod +x monitor.sh
 ./monitor.sh
 ```
 
-Analyze specific files:
+Scan specific files:
 
 ```bash
 ./monitor.sh logs/system.log logs/auth.log
 ```
 
-Repeat the scan every five seconds:
+Scan compressed and uncompressed system logs through a pipeline:
 
 ```bash
-./monitor.sh --watch --interval 5 logs/system.log logs/auth.log
+zcat -f /var/log/syslog* | ./monitor.sh
 ```
 
-Stop monitoring with `Ctrl+C`. For system logs that require extra permission,
-run the script with `sudo` and provide the log file paths.
+Piped input can be combined with file arguments. If neither input nor file
+paths are provided, the files in `logs/` are used.
 
-## Output
+To keep scanning every five seconds:
 
-- `reports/summary_*.txt` contains the line counts, error/warning/critical
-  counts, failed-login events, and frequently occurring terms.
-- `output/important_events.log` stores matching log lines with the time they
-  were first recorded. Repeated scans do not add the same event again.
+```bash
+./monitor.sh --watch --interval 5 logs/system.log
+```
 
-## How it works
+Press `Ctrl+C` to stop watch mode. Use `--help` to see the available options.
+Reading protected system logs may require appropriate permissions.
 
-1. Select the provided log files or use the files in `logs/`.
-2. Use `awk` to add each source filename and remove Windows-style carriage
-   returns.
-3. Use `grep` to find and count important messages.
-4. Use `wc` to count lines and events.
-5. Use `sort` and `uniq` to rank common error and warning terms.
-6. Write a timestamped report and update the important-events file.
+## Optional Bash aliases
 
-This is a simple educational example. Its text patterns may miss unfamiliar
-messages or match text that is not a real incident.
+For shorter commands, add these lines to `~/.bashrc`. Replace
+`/path/to/automated-log-monitor` with the full path to this project:
+
+```bash
+alias logscan='/path/to/automated-log-monitor/monitor.sh'
+alias logwatch='/path/to/automated-log-monitor/monitor.sh --watch --interval 5'
+alias syslogscan='zcat -f /var/log/syslog* | /path/to/automated-log-monitor/monitor.sh'
+```
+
+Reload your shell settings with `source ~/.bashrc`, then use:
+
+```bash
+logscan                         # Scan the project's sample logs
+logwatch                        # Keep scanning every five seconds
+syslogscan                      # Scan compressed and uncompressed syslog files
+logscan /var/log/auth.log       # Scan a specific file
+```
+
+## What happens during a scan
+
+1. The script reads the selected files and/or piped input.
+2. It labels each line with its source and removes Windows-style line endings.
+3. It counts lines matching its error, warning, critical, and failed-login
+   patterns, and ranks common event terms.
+4. It displays and saves a summary report, then adds new important events to
+   the archive.
+
+The patterns are simple text searches, not a full security or incident
+detection system. They may miss unfamiliar messages, and category counts can
+overlap when one line matches more than one pattern.
+
+## Output files
+
+- `reports/summary_*.txt` — a timestamped report for each scan.
+- `output/important_events.log` — important matching lines with the time they
+  were first recorded. Repeated scans do not add an identical event again.
+
+## Requirements
+
+- Linux and Bash
+- Standard commands: `grep`, `awk`, `sort`, `uniq`, `wc`, `tr`, and `tee`
+- `zcat` for the compressed-log pipeline example

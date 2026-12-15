@@ -15,6 +15,7 @@ EVENTS_FILE="$OUTPUT_DIR/important_events.log"
 MODE="once"
 INTERVAL=5
 LOG_FILES=()
+HAS_STDIN=0
 
 usage() {
   cat <<EOF
@@ -26,7 +27,8 @@ Options:
   --interval SECONDS  Set the delay between scans (default: 5).
   --help, -h          Show this help.
 
-If no log files are given, files in ./logs are scanned.
+Piped standard input is scanned alongside any supplied files. If neither
+standard input nor file paths are given, files in ./logs are scanned.
 EOF
 }
 
@@ -65,18 +67,23 @@ while (($# > 0)); do
   esac
 done
 
+# Detect piped input before falling back to the project's sample logs.
+if [[ ! -t 0 ]]; then
+  HAS_STDIN=1
+fi
+
 # Create output locations before writing reports or archived events.
 mkdir -p "$LOG_DIR" "$REPORT_DIR" "$OUTPUT_DIR"
 touch "$EVENTS_FILE"
 
 # Use the project's sample logs when no file paths were provided.
-if ((${#LOG_FILES[@]} == 0)); then
+if ((${#LOG_FILES[@]} == 0 && HAS_STDIN == 0)); then
   for file in "$LOG_DIR"/*; do
     [[ -f "$file" ]] && LOG_FILES+=("$file")
   done
 fi
 
-if ((${#LOG_FILES[@]} == 0)); then
+if ((${#LOG_FILES[@]} == 0 && HAS_STDIN == 0)); then
   echo "No log files found. Add files to ./logs or provide file paths." >&2
   exit 1
 fi
@@ -91,11 +98,12 @@ for file in "${LOG_FILES[@]}"; do
   fi
 done
 
-if ((${#VALID_FILES[@]} == 0)); then
+if ((${#VALID_FILES[@]} == 0 && HAS_STDIN == 0)); then
   echo "No readable log files to analyze." >&2
   exit 1
 fi
 LOG_FILES=("${VALID_FILES[@]}")
+LOG_COUNT=$((${#LOG_FILES[@]} + HAS_STDIN))
 
 # Patterns searched in each log line. The final pattern combines all event types.
 ERROR_PATTERN='(^|[^[:alpha:]])error([^[:alpha:]]|$)|exception|segmentation fault'
@@ -107,7 +115,24 @@ IMPORTANT_PATTERN="$ERROR_PATTERN|$WARNING_PATTERN|$CRITICAL_PATTERN|$LOGIN_PATT
 # Reuse temporary files for each scan and remove them when the script exits.
 COMBINED_FILE="$(mktemp)"
 MATCHES_FILE="$(mktemp)"
-trap 'rm -f "$COMBINED_FILE" "$MATCHES_FILE"' EXIT
+STDIN_FILE=""
+cleanup() {
+  rm -f "$COMBINED_FILE" "$MATCHES_FILE"
+  if [[ -n "$STDIN_FILE" ]]; then
+    rm -f "$STDIN_FILE"
+  fi
+}
+trap cleanup EXIT
+
+SCAN_FILES=("${LOG_FILES[@]}")
+if ((HAS_STDIN)); then
+  STDIN_FILE="$(mktemp)"
+  if ! cat > "$STDIN_FILE"; then
+    echo "Error: could not read piped standard input." >&2
+    exit 1
+  fi
+  SCAN_FILES+=("$STDIN_FILE")
+fi
 
 # Count matching lines. grep returns 1 when there are no matches, so keep its
 # printed count (0) without treating that normal case as an error.
@@ -124,7 +149,12 @@ scan_logs() {
   report="$REPORT_DIR/summary_$stamp.txt"
 
   # Add the source filename and remove Windows-style line endings.
-  awk '{ sub(/\r$/, ""); print FILENAME ":" $0 }' "${LOG_FILES[@]}" > "$COMBINED_FILE"
+  awk -v stdin_file="$STDIN_FILE" '{
+    source = FILENAME
+    if (stdin_file != "" && FILENAME == stdin_file) source = "stdin"
+    sub(/\r$/, "")
+    print source ":" $0
+  }' "${SCAN_FILES[@]}" > "$COMBINED_FILE"
 
   total_lines="$(wc -l < "$COMBINED_FILE")"
   error_count="$(count_matches "$ERROR_PATTERN")"
@@ -139,8 +169,13 @@ scan_logs() {
   {
     echo "AUTOMATED LOG MONITORING AND ERROR DETECTION SYSTEM"
     echo "Generated: $(date '+%Y-%m-%d %H:%M:%S')"
-    echo "Log files analyzed: ${#LOG_FILES[@]}"
-    printf '  %s\n' "${LOG_FILES[@]}"
+    echo "Log files analyzed: $LOG_COUNT"
+    if ((${#LOG_FILES[@]} > 0)); then
+      printf '  %s\n' "${LOG_FILES[@]}"
+    fi
+    if ((HAS_STDIN)); then
+      echo "  stdin (piped input)"
+    fi
     echo
     echo "SUMMARY"
     echo "Total log lines: $total_lines"
@@ -166,7 +201,7 @@ scan_logs() {
     else
       echo "None found."
     fi
-  } > "$report"
+  } | tee "$report"
 
   # The archive adds a timestamp before each line, so compare only the event text.
   if [[ ! -s "$EVENTS_FILE" ]]; then
@@ -190,7 +225,7 @@ scan_logs() {
 
 # Run once, or repeat the same scan until interrupted.
 if [[ "$MODE" == "watch" ]]; then
-  echo "Monitoring ${#LOG_FILES[@]} log file(s) every $INTERVAL seconds. Press Ctrl+C to stop."
+  echo "Monitoring $LOG_COUNT log source(s) every $INTERVAL seconds. Press Ctrl+C to stop."
   trap 'echo; echo "Monitoring stopped."; exit 0' INT TERM
   while true; do
     scan_logs
